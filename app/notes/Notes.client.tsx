@@ -34,7 +34,7 @@ const NotesClient = () => {
   return (
     <div className={css.container}>
       {" "}
-      <header className={css.header}>
+      <header className={css.toolbar}>
         <SearchBox value={search} onChange={handleSearch} />
 
         <button className={css.button} onClick={() => setIsModalOpen(true)}>

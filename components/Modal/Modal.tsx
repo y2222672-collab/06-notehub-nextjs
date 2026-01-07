@@ -40,7 +40,7 @@ const Modal = ({ children, onClose }: ModalProps) => {
       className={css.backdrop}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className={css.content}>{children}</div>
+      <div className={css.modal}>{children}</div>
     </div>,
     target
   );
