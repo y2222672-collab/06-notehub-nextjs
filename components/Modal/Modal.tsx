@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from "react";
+"use client";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import css from "./Modal.module.css";
 
@@ -7,12 +8,15 @@ interface ModalProps {
   onClose: () => void;
 }
 
-const modalRoot = document.querySelector("#modal-root") as HTMLElement;
-
 const Modal = ({ children, onClose }: ModalProps) => {
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
+    setMounted(true);
+
     const originalStyle = window.getComputedStyle(document.body).overflow;
     document.body.style.overflow = "hidden";
+
     return () => {
       document.body.style.overflow = originalStyle;
     };
@@ -26,6 +30,11 @@ const Modal = ({ children, onClose }: ModalProps) => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
+  if (!mounted) return null;
+
+  const modalRoot = document.querySelector("#modal-root") as HTMLElement;
+  const target = modalRoot || document.body;
+
   return createPortal(
     <div
       className={css.backdrop}
@@ -33,7 +42,7 @@ const Modal = ({ children, onClose }: ModalProps) => {
     >
       <div className={css.content}>{children}</div>
     </div>,
-    modalRoot
+    target
   );
 };
 

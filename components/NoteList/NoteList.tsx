@@ -1,6 +1,8 @@
+"use client";
+import Link from "next/link";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteNote } from "../../services/noteService";
-import type { Note } from "../../types/note";
+import { deleteNote } from "@/lib/api";
+import type { Note } from "@/types/note";
 import css from "./NoteList.module.css";
 
 interface NoteListProps {
@@ -36,14 +38,26 @@ const NoteList = ({ notes }: NoteListProps) => {
         <li key={note.id} className={css.listItem}>
           <div className={css.contentWrapper}>
             <h3 className={css.title}>{note.title}</h3>
-            <p className={css.content}>{note.content}</p>
+            <p className={css.content}>
+              {note.content.length > 100
+                ? `${note.content.substring(0, 100)}...`
+                : note.content}
+            </p>
+
+            <Link href={`/notes/${note.id}`} className={css.detailsLink}>
+              View details
+            </Link>
           </div>
 
           <footer className={css.footer}>
             <span className={css.tag}>{note.tag}</span>
             <button
               className={css.deleteBtn}
-              onClick={() => deleteMutation.mutate(note.id)}
+              onClick={() => {
+                if (confirm("Are you sure?")) {
+                  deleteMutation.mutate(note.id);
+                }
+              }}
               disabled={deleteMutation.isPending}
             >
               {deleteMutation.isPending ? "Deleting..." : "Delete"}
